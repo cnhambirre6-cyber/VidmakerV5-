@@ -3,6 +3,11 @@ const nextConfig = {
   // Static export for GitHub Pages hosting
   output: "export",
 
+  // Explicitly expose the Convex URL to the client bundle
+  env: {
+    NEXT_PUBLIC_CONVEX_URL: process.env.NEXT_PUBLIC_CONVEX_URL ?? "",
+  },
+
   // GitHub Pages serves the site under /<repo-name>/
   basePath: "/LyricVid_plus",
 
