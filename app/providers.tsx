@@ -24,48 +24,54 @@ class ErrorBoundary extends Component<
   }
 }
 
-const ConfigFallback = () => (
-  <div
-    style={{
-      minHeight: "100vh",
-      background: "#080810",
-      color: "#eeeef8",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      fontFamily: "system-ui, sans-serif",
-      padding: "2rem",
-      textAlign: "center",
-      gap: "1rem",
-    }}
-  >
-    <div style={{ fontSize: "2rem" }}>🎬</div>
-    <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#7c3aed" }}>
-      LirycVid+
-    </h1>
-    <p style={{ color: "#8080a8", maxWidth: 480 }}>
-      Backend not configured. Add your Convex deployment URL as{" "}
-      <code
-        style={{
-          background: "#171728",
-          padding: "2px 6px",
-          borderRadius: 4,
-          color: "#eeeef8",
-        }}
-      >
-        NEXT_PUBLIC_CONVEX_URL
-      </code>{" "}
-      in GitHub → Settings → Secrets → Actions, then re-run the deployment
-      workflow.
-    </p>
-    <p style={{ color: "#8080a8", fontSize: "0.85rem" }}>
-      Get your URL at{" "}
-      <span style={{ color: "#7c3aed" }}>dashboard.convex.dev</span> → your
-      project → Settings → Deployment URL
-    </p>
-  </div>
-);
+const ConfigFallback = () => {
+  const rawUrl = process.env.NEXT_PUBLIC_CONVEX_URL;
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#080810",
+        color: "#eeeef8",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: "system-ui, sans-serif",
+        padding: "2rem",
+        textAlign: "center",
+        gap: "1rem",
+      }}
+    >
+      <div style={{ fontSize: "2rem" }}>🎬</div>
+      <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#7c3aed" }}>
+        LirycVid+
+      </h1>
+      <p style={{ color: "#8080a8", maxWidth: 480 }}>
+        Backend not configured. Add your Convex deployment URL as{" "}
+        <code
+          style={{
+            background: "#171728",
+            padding: "2px 6px",
+            borderRadius: 4,
+            color: "#eeeef8",
+          }}
+        >
+          NEXT_PUBLIC_CONVEX_URL
+        </code>{" "}
+        in GitHub → Settings → Secrets → Actions, then re-run the deployment
+        workflow.
+      </p>
+      <p style={{ color: "#8080a8", fontSize: "0.85rem" }}>
+        Get your URL at{" "}
+        <span style={{ color: "#7c3aed" }}>dashboard.convex.dev</span> → your
+        project → Settings → Deployment URL
+      </p>
+      <p style={{ color: "#444", fontSize: "0.75rem", marginTop: "1rem" }}>
+        debug: url=&quot;{rawUrl ?? "(undefined)"}&quot;
+      </p>
+    </div>
+  );
+};
 
 export function Providers({ children }: { children: ReactNode }) {
   if (!convex) return <ConfigFallback />;
