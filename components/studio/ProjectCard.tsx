@@ -64,7 +64,7 @@ export function ProjectCard({ id, title, type, status, createdAt, audioFileName 
       <Button
         variant="ghost"
         size="icon-sm"
-        className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 bg-black/40 hover:bg-status-failed/20 hover:text-status-failed text-white transition-all z-10"
+        className="absolute right-3 top-3 opacity-60 sm:opacity-0 sm:pointer-events-none sm:group-hover:opacity-100 sm:group-hover:pointer-events-auto bg-black/40 hover:bg-status-failed/20 hover:text-status-failed text-white transition-all z-10"
         onClick={(e) => {
           e.preventDefault();
           if (confirm(`Delete "${title}"?`)) removeProject({ id });
