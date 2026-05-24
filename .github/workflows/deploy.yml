@@ -42,9 +42,10 @@ jobs:
         env:
           NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
 
-      - name: Build static export
-        run: npm run build
+      - name: Deploy Convex schema and build
+        run: npx convex deploy --cmd 'npm run build'
         env:
+          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
           NEXT_PUBLIC_CONVEX_URL: ${{ secrets.NEXT_PUBLIC_CONVEX_URL }}
 
       # Disable Jekyll so _next/ assets are served correctly

@@ -11,15 +11,16 @@ const isValidUrl =
 const convex = isValidUrl ? new ConvexReactClient(convexUrl) : null;
 
 class ErrorBoundary extends Component<
-  { children: ReactNode; fallback: ReactNode },
-  { hasError: boolean }
+  { children: ReactNode },
+  { hasError: boolean; error?: Error }
 > {
-  state = { hasError: false };
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  state: { hasError: boolean; error?: Error } = { hasError: false };
+  static getDerivedStateFromError(error: Error) {
+    return { hasError: true, error };
   }
   render() {
-    if (this.state.hasError) return this.props.fallback;
+    if (this.state.hasError)
+      return <ConnectionFallback error={this.state.error} />;
     return this.props.children;
   }
 }
@@ -73,10 +74,40 @@ const ConfigFallback = () => {
   );
 };
 
+const ConnectionFallback = ({ error }: { error?: Error }) => (
+  <div
+    style={{
+      minHeight: "100vh",
+      background: "#080810",
+      color: "#eeeef8",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: "system-ui, sans-serif",
+      padding: "2rem",
+      textAlign: "center",
+      gap: "1rem",
+    }}
+  >
+    <div style={{ fontSize: "2rem" }}>🎬</div>
+    <h1 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#7c3aed" }}>LirycVid+</h1>
+    <p style={{ color: "#8080a8", maxWidth: 480 }}>
+      Connected to Convex but the app encountered an error on startup.
+      The backend schema may not be deployed yet.
+    </p>
+    {error && (
+      <p style={{ color: "#444", fontSize: "0.75rem", maxWidth: 480 }}>
+        {error.message}
+      </p>
+    )}
+  </div>
+);
+
 export function Providers({ children }: { children: ReactNode }) {
   if (!convex) return <ConfigFallback />;
   return (
-    <ErrorBoundary fallback={<ConfigFallback />}>
+    <ErrorBoundary>
       <ConvexProvider client={convex}>{children}</ConvexProvider>
     </ErrorBoundary>
   );
